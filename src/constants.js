@@ -28,3 +28,5 @@ export const IMAGE_MODAL_BUTTON_BACK_CLASS = `${IMAGE_MODAL_BUTTON_CLASS}_back`;
 export const IMAGE_MODAL_BUTTON_FORWARD_CLASS = `${IMAGE_MODAL_BUTTON_CLASS}_forward`;
 export const IMAGE_MODAL_ACTIVE_CLASS = `${IMAGE_MODAL_CLASS}_active`;
 export const IMAGE_MODAL_ITEM_CLASS = "image-modal__item";
+export const IMAGE_MODAL_LOADER_CLASS = "image-modal__loader";
+export const IMAGE_MODAL_LOADER_ACTIVE_CLASS = `${IMAGE_MODAL_LOADER_CLASS}_active`;

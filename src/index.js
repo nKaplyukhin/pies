@@ -26,6 +26,8 @@ import {
   IMAGE_MODAL_BUTTON_FORWARD_CLASS,
   IMAGE_MODAL_CLASS,
   IMAGE_MODAL_ITEM_CLASS,
+  IMAGE_MODAL_LOADER_ACTIVE_CLASS,
+  IMAGE_MODAL_LOADER_CLASS,
   REVIEWS_SWIPER_CLASS
 } from "./constants";
 
@@ -124,6 +126,27 @@ const openImageModal = async (index, path, items) => {
 
   const modal = classSelector(IMAGE_MODAL_CLASS);
   const image = classSelector(IMAGE_MODAL_ITEM_CLASS, modal);
+  const loader = classSelector(IMAGE_MODAL_LOADER_CLASS, modal);
+
+  const setLoaderActive = (isActive) => {
+    if (!loader) return;
+
+    loader.classList.toggle(IMAGE_MODAL_LOADER_ACTIVE_CLASS, isActive);
+  };
+
+  const loadImage = (src) => {
+    setLoaderActive(true);
+
+    const hideLoader = () => {
+      setLoaderActive(false);
+      image.onload = null;
+      image.onerror = null;
+    };
+
+    image.onload = hideLoader;
+    image.onerror = hideLoader;
+    image.src = src;
+  };
 
   // Удаляем предыдущий обработчик, если он есть
   if (modalClickHandler) {
@@ -145,7 +168,10 @@ const openImageModal = async (index, path, items) => {
       modal.classList.remove(IMAGE_MODAL_ACTIVE_CLASS);
       modal.removeEventListener("click", modalClickHandler);
       modalClickHandler = null;
-      image.removeAttribute("src")
+      image.onload = null;
+      image.onerror = null;
+      image.removeAttribute("src");
+      setLoaderActive(false);
       document.body.style.overflow = null;
       return;
     }
@@ -164,9 +190,10 @@ const openImageModal = async (index, path, items) => {
 
     try {
       const newPath = items[imageIndex].getAttribute("data-src")
-      image.src = newPath;
+      loadImage(newPath);
     } catch (err) {
       console.error("Image load failed:", err);
+      setLoaderActive(false);
     }
   };
 
@@ -175,7 +202,7 @@ const openImageModal = async (index, path, items) => {
 
   modal.classList.add(IMAGE_MODAL_ACTIVE_CLASS);
   document.body.style.overflow = "hidden";
-  image.src = path;
+  loadImage(path);
 };
 
 if (collectionList) {
